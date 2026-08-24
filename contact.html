@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Contact us</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; }
+    .cont { margin-bottom: 16px; }
+    .input { width: 100%; }
+    textarea { min-height: 160px; }
+  </style>
+</head>
+<body>
+  <h1>CONTACT US FORUM</h1>
+  <form onsubmit="return SIS.sendContact(event);">
+    <div class="cont">
+      <label for="name">Name:</label><br/>
+      <input id="name" class="input" name="name" type="text" required>
+    </div>
+    <div class="cont">
+      <label for="email">Email:</label><br/>
+      <input id="email" class="input" name="email" type="email" required>
+    </div>
+    <div class="cont">
+      <label for="msg">Message:</label><br/>
+      <textarea id="msg" class="input" name="message" required></textarea>
+    </div>
+    <p><input type="submit" value="send email"></p>
+  </form>
+  <p><a href="index.html">Home</a></p>
+  <script src="js/app.js"></script>
+</body>
+</html>

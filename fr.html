@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Registration</title>
+    <style>
+        body { font-family: Arial, Sans-Serif; }
+        #container { width: 400px; margin: 0 auto; }
+        form label { display: inline-block; width: 140px; }
+        form input[type="text"], form input[type="password"], form input[type="email"] { width: 160px; }
+        form .line { clear: both; }
+        form .line.submit { text-align: right; }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <form onsubmit="return SIS.registerFaculty(event);">
+            <h1>Staff Registration</h1>
+            <div class="line"><label>IDNO *: </label><input type="text" name="idtno" required/></div>
+            <div class="line"><label>Username *: </label><input type="text" name="username" required/></div>
+            <div class="line"><label>Password *: </label><input type="password" name="pwd" required/></div>
+            <div class="line"><label>Name *: </label><input type="text" name="name" required/></div>
+            <div class="line"><label>Father Name *: </label><input type="text" name="fname" required/></div>
+            <div class="line"><label>Date of Birth *: </label><input type="text" name="dob" required/></div>
+            <div class="line"><label>Email *: </label><input type="email" name="email" required/></div>
+            <div class="line"><label>Telephone: </label><input type="text" name="tel"/></div>
+            <div class="line"><label>Address *: </label><input type="text" name="add" required/></div>
+            <div class="line"><label>SALARY *: </label><input type="text" name="sal" required/></div>
+            <div class="line"><label>Branch *: </label><input type="text" name="coll" required/></div>
+            <div class="line submit"><input type="submit" value="Submit"/></div>
+            <p><a href="index.html">Home</a></p>
+        </form>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>

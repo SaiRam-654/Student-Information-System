@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Home</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+  <div class="container">
+    <h1 style="color:green;text-align:center;">WELCOME TO ADMIN HOME PAGE</h1>
+    <p>Demo admin: admin / demo123</p>
+    <form onsubmit="return SIS.loginAdmin(event);">
+      <input name="username" placeholder="Username"/>
+      <input name="pwd" type="password" placeholder="Password"/>
+      <button class="btn btn-success" type="submit">Admin login</button>
+    </form>
+    <p id="links" style="display:none;margin-top:20px;">
+      <a href="faculty-home.html">Allot marks</a> |
+      <a href="view.html">Students</a> |
+      <a href="staff.html">Faculty</a> |
+      <a href="dept.html">Departments</a> |
+      <a href="sr.html">Add student</a> |
+      <a href="fr.html">Add faculty</a> |
+      <a href="index.html">Home</a> |
+      <a href="#" onclick="SIS.logout();return false;">Logout</a>
+    </p>
+    <div id="admin-table"></div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    function showAdmin() {
+      document.getElementById("links").style.display = "block";
+      var html = "<h3>Students</h3><table class='table'><tr><th>User</th><th>Name</th><th>Marks</th><th></th></tr>";
+      SIS.load().students.forEach(function (s) {
+        html += "<tr><td>" + s.username + "</td><td>" + s.name + "</td><td>" + s.marks +
+          "</td><td><button class='btn btn-danger' data-del='" + s.username + "'>Delete</button></td></tr>";
+      });
+      html += "</table>";
+      document.getElementById("admin-table").innerHTML = html;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-del]"), function (btn) {
+        btn.onclick = function () {
+          SIS.deleteStudent(btn.getAttribute("data-del"));
+          showAdmin();
+        };
+      });
+    }
+    if (SIS.getSession() && SIS.getSession().role === "admin") showAdmin();
+  </script>
+</body>
+</html>
